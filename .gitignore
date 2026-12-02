@@ -1,0 +1,21 @@
+# OS & Editor
+.DS_Store
+.AppleDouble
+.LSOverride
+Thumbs.db
+*.swp
+*.swo
+*~
+.idea/
+.vscode/
+
+# Dependencies & Build Artifacts
+node_modules/
+vendor/
+
+# Logs & Backups
+*.log
+*.sql
+*.sql.gz
+*.zip
+*.tar.gz
