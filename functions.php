@@ -9,6 +9,15 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
+require_once get_stylesheet_directory() . '/inc/site-data.php';
+require_once get_stylesheet_directory() . '/inc/contact-form.php';
+require_once get_stylesheet_directory() . '/inc/pages-seeder.php';
+require_once get_stylesheet_directory() . '/inc/catalogue-config.php';
+require_once get_stylesheet_directory() . '/inc/catalogue-seeder.php';
+require_once get_stylesheet_directory() . '/inc/catalogue-routing.php';
+require_once get_stylesheet_directory() . '/inc/catalogue-blocks.php';
+require_once get_stylesheet_directory() . '/inc/seo.php';
+
 /**
  * Registers theme supports for WooCommerce.
  *
@@ -16,16 +25,21 @@ if ( ! defined( 'ABSPATH' ) ) {
  */
 function the_heritage_bling_setup() {
 	add_theme_support( 'woocommerce' );
+	add_theme_support( 'wc-product-gallery-zoom' );
+	add_theme_support( 'wc-product-gallery-lightbox' );
+	add_theme_support( 'wc-product-gallery-slider' );
 }
 add_action( 'after_setup_theme', 'the_heritage_bling_setup' );
 
 /**
- * Enqueues child theme and storefront stylesheets.
+ * Enqueues child theme styles and progressive-enhancement catalogue filter scripts.
  *
  * @return void
  */
 function the_heritage_bling_enqueue_styles() {
-	$version = wp_get_theme()->get( 'Version' );
+	$version     = wp_get_theme()->get( 'Version' );
+	$css_path    = get_stylesheet_directory() . '/assets/css/heritage-bling.css';
+	$css_version = file_exists( $css_path ) ? (string) filemtime( $css_path ) : $version;
 
 	wp_enqueue_style(
 		'the-heritage-bling-style',
@@ -38,136 +52,38 @@ function the_heritage_bling_enqueue_styles() {
 		'the-heritage-bling-storefront',
 		get_stylesheet_directory_uri() . '/assets/css/heritage-bling.css',
 		array( 'twentytwentyfive-style', 'the-heritage-bling-style' ),
-		$version
+		$css_version
 	);
+
+	$is_catalog_view = (
+		( function_exists( 'is_shop' ) && is_shop() ) ||
+		( function_exists( 'is_product_taxonomy' ) && is_product_taxonomy() ) ||
+		(bool) get_query_var( 'hb_collection_type' ) ||
+		( is_search() && 'product' === get_query_var( 'post_type' ) )
+	);
+
+	if ( $is_catalog_view ) {
+		$js_path    = get_stylesheet_directory() . '/assets/js/catalogue-filters.js';
+		$js_version = file_exists( $js_path ) ? (string) filemtime( $js_path ) : $version;
+		wp_enqueue_script(
+			'the-heritage-bling-catalogue-filters',
+			get_stylesheet_directory_uri() . '/assets/js/catalogue-filters.js',
+			array(),
+			$js_version,
+			true
+		);
+	}
 }
 add_action( 'wp_enqueue_scripts', 'the_heritage_bling_enqueue_styles' );
 
 /**
- * Returns default metadata for the four signature Heritage Bling collections.
+ * Backward-compatible wrapper returning the primary jewellery collections.
  *
- * @return array<int, array<string, string>>
- */
-function the_heritage_bling_default_collections() {
-	return array(
-		array(
-			'name'        => 'Sterling Silver',
-			'slug'        => 'sterling-silver',
-			'tagline'     => '925 Fine Silver',
-			'description' => 'Timeless 925 sterling silver rings, chains, bracelets, and minimal everyday heirlooms.',
-			'image'       => 'assets/images/jewelry/sterling-silver.jpg',
-		),
-		array(
-			'name'        => 'German Silver',
-			'slug'        => 'german-silver',
-			'tagline'     => 'Artisan Heritage',
-			'description' => 'Handcrafted German silver chokers, statement cuffs, and tribal-inspired silhouettes.',
-			'image'       => 'assets/images/jewelry/german-silver.jpg',
-		),
-		array(
-			'name'        => 'Oxidised Jewellery',
-			'slug'        => 'oxidised-jewellery',
-			'tagline'     => 'Antique Craft',
-			'description' => 'Intricate antique-finish oxidised jhumkas, chandbalis, and bold ethnic sets.',
-			'image'       => 'assets/images/jewelry/oxidised-jewellery.jpg',
-		),
-		array(
-			'name'        => 'Fashion Jewellery',
-			'slug'        => 'fashion-jewellery',
-			'tagline'     => 'Modern Statement',
-			'description' => 'Contemporary gold-toned and crystal-accented pieces curated for modern celebrations.',
-			'image'       => 'assets/images/jewelry/fashion-jewellery.jpg',
-		),
-	);
-}
-
-/**
- * Builds a single formatted collection item from defaults and an optional WooCommerce term.
- *
- * @param array<string, string> $fallback Default collection fields.
- * @param WP_Term|null          $term     Optional product_cat term.
- * @return array<string, string>
- */
-function the_heritage_bling_format_collection( $fallback, $term = null ) {
-	$slug      = $term ? $term->slug : $fallback['slug'];
-	$image_url = get_stylesheet_directory_uri() . '/' . ltrim( $fallback['image'], '/' );
-	$url       = home_url( '/product-category/' . $slug . '/' );
-
-	if ( $term ) {
-		$term_link = get_term_link( $term );
-		if ( ! is_wp_error( $term_link ) ) {
-			$url = $term_link;
-		}
-
-		$thumb_id = get_term_meta( $term->term_id, 'thumbnail_id', true );
-		if ( $thumb_id ) {
-			$uploaded_url = wp_get_attachment_image_url( (int) $thumb_id, 'large' );
-			if ( $uploaded_url ) {
-				$image_url = $uploaded_url;
-			}
-		}
-	}
-
-	return array(
-		'name'        => $term ? $term->name : $fallback['name'],
-		'slug'        => $slug,
-		'tagline'     => $fallback['tagline'],
-		'description' => ( $term && ! empty( $term->description ) ) ? $term->description : $fallback['description'],
-		'image_url'   => $image_url,
-		'url'         => $url,
-	);
-}
-
-/**
- * Returns collections backed by WooCommerce product_cat with fallback metadata.
- *
- * @return array<int, array<string, string>>
+ * @return array<int, array<string, mixed>>
  */
 function the_heritage_bling_get_collections() {
-	$defaults      = the_heritage_bling_default_collections();
-	$terms_by_slug = array();
-
-	if ( taxonomy_exists( 'product_cat' ) ) {
-		$terms = get_terms(
-			array(
-				'taxonomy'   => 'product_cat',
-				'hide_empty' => false,
-			)
-		);
-
-		if ( ! is_wp_error( $terms ) && ! empty( $terms ) ) {
-			foreach ( $terms as $term ) {
-				if ( 'uncategorized' === $term->slug ) {
-					continue;
-				}
-				$terms_by_slug[ $term->slug ] = $term;
-			}
-		}
+	if ( function_exists( 'the_heritage_bling_get_primary_categories' ) ) {
+		return the_heritage_bling_get_primary_categories( true );
 	}
-
-	$results = array();
-
-	// Keep the four signature collections first, enriched with live WooCommerce category data when present.
-	foreach ( $defaults as $item ) {
-		$slug      = $item['slug'];
-		$term      = isset( $terms_by_slug[ $slug ] ) ? $terms_by_slug[ $slug ] : null;
-		$results[] = the_heritage_bling_format_collection( $item, $term );
-		unset( $terms_by_slug[ $slug ] );
-	}
-
-	// Append any additional product categories created in WP Admin.
-	foreach ( $terms_by_slug as $term ) {
-		$results[] = the_heritage_bling_format_collection(
-			array(
-				'name'        => $term->name,
-				'slug'        => $term->slug,
-				'tagline'     => __( 'Signature Collection', 'the-heritage-bling' ),
-				'description' => $term->description,
-				'image'       => 'assets/images/jewelry/hero-jewelry.jpg',
-			),
-			$term
-		);
-	}
-
-	return $results;
+	return array();
 }

@@ -8,8 +8,8 @@
  * @package The_Heritage_Bling
  */
 
-$hb_hero_img      = get_stylesheet_directory_uri() . '/assets/images/jewelry/hero-jewelry.jpg';
-$hb_instagram_url = 'https://www.instagram.com/theheritagebling/';
+$hb_hero_img = get_stylesheet_directory_uri() . '/assets/images/jewelry/hero-jewelry.jpg';
+$hb_shop_url = function_exists( 'wc_get_page_permalink' ) ? wc_get_page_permalink( 'shop' ) : home_url( '/shop/' );
 ?>
 <!-- wp:html -->
 <section id="home" class="hb-hero">
@@ -18,11 +18,11 @@ $hb_instagram_url = 'https://www.instagram.com/theheritagebling/';
 			<span class="hb-eyebrow">Heritage Bling &bull; Handcrafted Jewellery</span>
 			<h1 class="hb-heading hb-hero-title">Adornments Steeped in Heritage &amp; Grace</h1>
 			<p class="hb-hero-copy">
-				Discover curated jewellery across Sterling Silver, German Silver, Oxidised Jewellery, and Fashion Jewellery—crafted for everyday elegance and unforgettable celebrations.
+				Discover handcrafted jewellery across eight signature categories—from Jaipur and Rajputi heritage to Kundan, Polki, Turkish, and Korean-inspired designs in 925 sterling silver, German silver, brass, and oxidised finishes.
 			</p>
 			<div class="hb-hero-actions">
-				<a class="hb-btn-primary" href="#collections">Explore Collections</a>
-				<a class="hb-btn-secondary" href="<?php echo esc_url( $hb_instagram_url ); ?>" target="_blank" rel="noopener noreferrer">Shop @theheritagebling</a>
+				<a class="hb-btn-primary" href="#shop-by-category">Shop by Category</a>
+				<a class="hb-btn-secondary" href="<?php echo esc_url( $hb_shop_url ); ?>">Shop All Jewellery</a>
 			</div>
 		</div>
 
