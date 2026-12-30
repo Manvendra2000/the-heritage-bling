@@ -1946,3 +1946,181 @@ body {
 		font-size: 0.68rem;
 	}
 }
+
+/* ============================================================
+   Header Search Toggle, Slide-Down Panel & Product WhatsApp CTA
+   ============================================================ */
+
+.hb-site-header {
+	position: sticky;
+	top: 0;
+	z-index: 40;
+}
+
+.hb-header-actions {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.45rem;
+	flex-shrink: 0;
+}
+
+.hb-nav-cluster .wp-block-woocommerce-customer-account,
+.hb-nav-cluster .wp-block-woocommerce-mini-cart {
+	flex-shrink: 0;
+	display: inline-flex;
+	align-items: center;
+}
+
+.hb-search-toggle {
+	width: 36px;
+	height: 36px;
+	padding: 0;
+	border-radius: 999px;
+	border: 1px solid var(--hb-border);
+	background-color: #ffffff;
+	color: var(--hb-charcoal);
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	flex-shrink: 0;
+	cursor: pointer;
+	transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.hb-search-toggle:hover,
+.hb-search-toggle[aria-expanded="true"] {
+	border-color: var(--hb-gold);
+	background-color: var(--hb-charcoal);
+	color: #ffffff;
+	transform: translateY(-1px);
+}
+
+.hb-search-toggle svg {
+	width: 17px;
+	height: 17px;
+}
+
+.hb-header-search-panel {
+	position: absolute;
+	top: 100%;
+	left: 0;
+	right: 0;
+	z-index: 50;
+	background-color: var(--hb-ivory);
+	border-top: 1px solid var(--hb-border);
+	border-bottom: 1px solid var(--hb-border);
+	box-shadow: 0 18px 36px rgba(28, 25, 23, 0.12);
+}
+
+.hb-header-search-panel[hidden] {
+	display: none;
+}
+
+.hb-header-search-inner {
+	max-width: 1340px;
+	margin: 0 auto;
+	padding: 0.9rem 1.5rem;
+}
+
+.hb-header-search-form {
+	display: flex;
+	align-items: center;
+	gap: 0.7rem;
+}
+
+.hb-header-search-form input[type="search"] {
+	flex: 1;
+	min-width: 0;
+	padding: 0.75rem 1rem;
+	border: 1px solid var(--hb-border);
+	background-color: #ffffff;
+	color: var(--hb-charcoal);
+	font-family: var(--hb-font-sans);
+	font-size: 0.95rem;
+	transition: border-color 0.2s ease;
+}
+
+.hb-header-search-form input[type="search"]:focus {
+	outline: none;
+	border-color: var(--hb-gold);
+}
+
+.hb-search-submit {
+	padding: 0.78rem 1.35rem;
+	cursor: pointer;
+	flex-shrink: 0;
+}
+
+.hb-search-close {
+	width: 38px;
+	height: 38px;
+	border: 1px solid var(--hb-border);
+	background-color: #ffffff;
+	color: var(--hb-charcoal);
+	font-size: 1.45rem;
+	line-height: 1;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	flex-shrink: 0;
+	cursor: pointer;
+	transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+}
+
+.hb-search-close:hover {
+	border-color: var(--hb-charcoal);
+	background-color: var(--hb-charcoal);
+	color: #ffffff;
+}
+
+/* Single Product Page: Inquire on WhatsApp Button */
+.hb-product-whatsapp-wrap {
+	margin-top: 0.9rem;
+	max-width: 420px;
+}
+
+.hb-btn-whatsapp-product {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 0.55rem;
+	width: 100%;
+	box-sizing: border-box;
+	padding: 0.85rem 1.4rem;
+	border: 1px solid var(--hb-charcoal);
+	background-color: transparent;
+	color: var(--hb-charcoal);
+	text-decoration: none;
+	font-family: var(--hb-font-sans);
+	font-size: 0.82rem;
+	font-weight: 600;
+	letter-spacing: 0.12em;
+	text-transform: uppercase;
+	transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.hb-btn-whatsapp-product:hover {
+	background-color: #25d366;
+	border-color: #25d366;
+	color: #ffffff;
+}
+
+.hb-btn-whatsapp-product svg {
+	width: 18px;
+	height: 18px;
+	flex-shrink: 0;
+}
+
+@media (max-width: 640px) {
+	.hb-header-search-inner {
+		padding: 0.75rem 1rem;
+	}
+
+	.hb-search-submit {
+		padding: 0.75rem 1rem;
+	}
+
+	.hb-product-whatsapp-wrap {
+		max-width: none;
+	}
+}

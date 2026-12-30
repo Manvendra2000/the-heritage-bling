@@ -67,18 +67,48 @@ $hb_materials  = function_exists( 'the_heritage_bling_get_material_collections' 
 				<!-- /wp:navigation -->
 
 				<!-- wp:html -->
-				<a class="hb-insta-link" href="<?php echo esc_url( $hb_instagram_url ); ?>" target="_blank" rel="noopener noreferrer" aria-label="Instagram <?php echo esc_attr( $hb_insta_handle ); ?>" title="<?php echo esc_attr( $hb_insta_handle ); ?>">
-					<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-						<rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
-						<path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
-						<line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
-					</svg>
-				</a>
+				<div class="hb-header-actions">
+					<button type="button" class="hb-search-toggle" data-hb-search-open aria-expanded="false" aria-controls="hb-header-search-panel" aria-label="Search products" title="Search products">
+						<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+							<circle cx="11" cy="11" r="8"></circle>
+							<line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+						</svg>
+					</button>
+
+					<a class="hb-insta-link" href="<?php echo esc_url( $hb_instagram_url ); ?>" target="_blank" rel="noopener noreferrer" aria-label="Instagram <?php echo esc_attr( $hb_insta_handle ); ?>" title="<?php echo esc_attr( $hb_insta_handle ); ?>">
+						<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+							<rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+							<path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+							<line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+						</svg>
+					</a>
+				</div>
 				<!-- /wp:html -->
 			</div>
 			<!-- /wp:group -->
 		</div>
 		<!-- /wp:group -->
+
+		<!-- wp:html -->
+		<div class="hb-header-search-panel" id="hb-header-search-panel" hidden>
+			<div class="hb-header-search-inner">
+				<form role="search" method="get" action="<?php echo esc_url( $hb_home_url ); ?>" class="hb-header-search-form">
+					<input type="hidden" name="post_type" value="product" />
+					<label for="hb-header-search-input" class="hb-sr-only">Search jewellery</label>
+					<input
+						id="hb-header-search-input"
+						type="search"
+						name="s"
+						value="<?php echo esc_attr( get_search_query() ); ?>"
+						placeholder="Search rings, jhumkas, Jaipur, 925 silver&hellip;"
+						autocomplete="off"
+					/>
+					<button type="submit" class="hb-btn-primary hb-search-submit">Search</button>
+					<button type="button" class="hb-search-close" data-hb-search-close aria-label="Close search">&times;</button>
+				</form>
+			</div>
+		</div>
+		<!-- /wp:html -->
 	</header>
 	<!-- /wp:group -->
 </div>
