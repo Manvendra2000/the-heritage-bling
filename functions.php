@@ -17,6 +17,8 @@ require_once get_stylesheet_directory() . '/inc/catalogue-seeder.php';
 require_once get_stylesheet_directory() . '/inc/catalogue-routing.php';
 require_once get_stylesheet_directory() . '/inc/catalogue-blocks.php';
 require_once get_stylesheet_directory() . '/inc/seo.php';
+require_once get_stylesheet_directory() . '/inc/sitemap.php';
+require_once get_stylesheet_directory() . '/inc/admin-product-helpers.php';
 
 /**
  * Registers theme supports for WooCommerce.
@@ -85,6 +87,23 @@ function the_heritage_bling_enqueue_styles() {
 	}
 }
 add_action( 'wp_enqueue_scripts', 'the_heritage_bling_enqueue_styles' );
+
+/**
+ * Hides paid flat-rate shipping once free shipping is available for the order.
+ *
+ * @param array<string, WC_Shipping_Rate> $rates Available shipping rates.
+ * @return array<string, WC_Shipping_Rate>
+ */
+function the_heritage_bling_hide_flat_rate_when_free( $rates ) {
+	$free = array();
+	foreach ( $rates as $rate_id => $rate ) {
+		if ( 'free_shipping' === $rate->get_method_id() ) {
+			$free[ $rate_id ] = $rate;
+		}
+	}
+	return ! empty( $free ) ? $free : $rates;
+}
+add_filter( 'woocommerce_package_rates', 'the_heritage_bling_hide_flat_rate_when_free', 100 );
 
 /**
  * Backward-compatible wrapper returning the primary jewellery collections.

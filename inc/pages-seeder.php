@@ -264,7 +264,7 @@ HTML,
 			'content' => <<<HTML
 <!-- wp:html -->
 <div class="hb-policy-doc">
-	<p class="hb-policy-lead">By using theheritagebling.com you agree to these terms. The site is operated by The Heritage Bling, [proprietorship/firm name], proprietor {$owner}, GSTIN {$gstin}.</p>
+	<p class="hb-policy-lead">By using theheritagebling.com you agree to these terms. The site is operated by The Heritage Bling, proprietor {$owner}, GSTIN {$gstin}.</p>
 
 	<p><strong>Products and pricing.</strong> We try to display accurate descriptions, photos and prices. Prices are in Indian Rupees (INR) and include applicable GST unless stated. We may correct errors in price or description and cancel an affected order with a full refund.</p>
 
@@ -282,7 +282,7 @@ HTML,
 
 	<p><strong>Liability.</strong> To the extent allowed by law, our liability is limited to the value of the product purchased. We are not liable for indirect losses or for delays caused by couriers, customs or events beyond our control.</p>
 
-	<p><strong>Governing law.</strong> These terms are governed by the laws of India. Disputes are subject to the courts at [Kota / Jaipur], Rajasthan.</p>
+	<p><strong>Governing law.</strong> These terms are governed by the laws of India. Disputes are subject to the courts at Kota and Jaipur, Rajasthan.</p>
 
 	<p><strong>Contact.</strong> <a href="{$email_href}">{$email}</a> | WhatsApp <a href="{$wa_url}" target="_blank" rel="noopener noreferrer">{$wa_num}</a>.</p>
 </div>

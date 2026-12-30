@@ -2111,6 +2111,31 @@ body {
 	flex-shrink: 0;
 }
 
+/* Single Product Page: Care, Shipping & Returns Accordion */
+.hb-product-care-accordion {
+	margin-top: 1.35rem;
+	max-width: 480px;
+	display: grid;
+	gap: 0.6rem;
+}
+
+.hb-product-care-accordion .hb-faq-item summary {
+	padding: 0.85rem 1.05rem;
+	font-size: 0.94rem;
+}
+
+.hb-product-care-accordion .hb-faq-item p {
+	padding: 0 1.05rem 0.95rem;
+	font-size: 0.88rem;
+	line-height: 1.65;
+}
+
+.hb-product-care-accordion .hb-faq-item a {
+	color: var(--hb-gold-dark);
+	text-decoration: underline;
+	text-underline-offset: 3px;
+}
+
 @media (max-width: 640px) {
 	.hb-header-search-inner {
 		padding: 0.75rem 1rem;
@@ -2120,7 +2145,8 @@ body {
 		padding: 0.75rem 1rem;
 	}
 
-	.hb-product-whatsapp-wrap {
+	.hb-product-whatsapp-wrap,
+	.hb-product-care-accordion {
 		max-width: none;
 	}
 }

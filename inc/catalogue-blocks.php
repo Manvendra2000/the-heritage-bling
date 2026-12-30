@@ -763,7 +763,39 @@ function the_heritage_bling_get_product_whatsapp_button_html( $product ) {
 }
 
 /**
- * Appends "Inquire on WhatsApp" directly below the Add to Cart block on single product pages.
+ * Builds the Care, Shipping & Returns accordion markup for single product pages.
+ *
+ * @return string
+ */
+function the_heritage_bling_get_product_care_accordion_html() {
+	$shipping_url = function_exists( 'the_heritage_bling_page_url' ) ? the_heritage_bling_page_url( 'shipping-policy' ) : home_url( '/shipping-policy/' );
+	$returns_url  = function_exists( 'the_heritage_bling_page_url' ) ? the_heritage_bling_page_url( 'return-exchange-refund-policy' ) : home_url( '/return-exchange-refund-policy/' );
+
+	ob_start();
+	?>
+	<div class="hb-product-care-accordion">
+		<details class="hb-faq-item">
+			<summary>Jewellery Care</summary>
+			<p>Keep your jewellery away from water, perfume, sweat, and chemicals. Wear it last and remove it first. Store each piece separately in the pouch or box provided, away from moisture.</p>
+		</details>
+
+		<details class="hb-faq-item">
+			<summary>Shipping &amp; Dispatch</summary>
+			<p>Ready-stock orders ship from our Kota workshop within 1&ndash;3 business days. India delivery takes 4&ndash;7 business days (free above &#8377;3,000; &#8377;80 flat below). International delivery takes 7&ndash;15 business days. <a href="<?php echo esc_url( $shipping_url ); ?>">Read Shipping Policy</a>.</p>
+		</details>
+
+		<details class="hb-faq-item">
+			<summary>Returns &amp; Unboxing Policy</summary>
+			<p>Replacements, exchanges, or refunds are accepted within 48 hours of delivery for damaged, defective, wrong, or missing items with a clear unboxing video from the sealed parcel. <a href="<?php echo esc_url( $returns_url ); ?>">Read Return Policy</a>.</p>
+		</details>
+	</div>
+	<?php
+	return (string) ob_get_clean();
+}
+
+/**
+ * Appends "Inquire on WhatsApp" and the Care & Shipping accordion directly below
+ * the Add to Cart block on single product pages.
  *
  * Works with WooCommerce's blockified single-product.html template (and avoids duplicating
  * on Related Products loops).
@@ -798,7 +830,9 @@ function the_heritage_bling_append_whatsapp_to_add_to_cart_block( $block_content
 	}
 
 	$rendered_for_main_product = true;
-	return $block_content . the_heritage_bling_get_product_whatsapp_button_html( $product );
+	return $block_content
+		. the_heritage_bling_get_product_whatsapp_button_html( $product )
+		. the_heritage_bling_get_product_care_accordion_html();
 }
 add_filter( 'render_block_woocommerce/add-to-cart-form', 'the_heritage_bling_append_whatsapp_to_add_to_cart_block', 10, 3 );
 add_filter( 'render_block_woocommerce/add-to-cart-with-options', 'the_heritage_bling_append_whatsapp_to_add_to_cart_block', 10, 3 );
