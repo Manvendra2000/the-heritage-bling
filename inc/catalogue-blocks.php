@@ -727,3 +727,78 @@ function the_heritage_bling_single_product_specs() {
 	<?php
 }
 add_action( 'woocommerce_single_product_summary', 'the_heritage_bling_single_product_specs', 45 );
+
+/**
+ * Builds the "Inquire on WhatsApp" button markup for a given product.
+ *
+ * @param WC_Product $product Product object.
+ * @return string
+ */
+function the_heritage_bling_get_product_whatsapp_button_html( $product ) {
+	if ( ! $product instanceof WC_Product ) {
+		return '';
+	}
+
+	$data    = function_exists( 'the_heritage_bling_site_data' ) ? the_heritage_bling_site_data() : array();
+	$digits  = isset( $data['whatsapp_digits'] ) ? $data['whatsapp_digits'] : '918949514845';
+	$message = sprintf(
+		"Hi! I'm interested in \"%s\" (%s). Can you share more details?",
+		$product->get_name(),
+		get_permalink( $product->get_id() )
+	);
+	$wa_href = 'https://wa.me/' . $digits . '?text=' . rawurlencode( $message );
+
+	ob_start();
+	?>
+	<div class="hb-product-whatsapp-wrap">
+		<a class="hb-btn-whatsapp-product" href="<?php echo esc_url( $wa_href ); ?>" target="_blank" rel="noopener noreferrer">
+			<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+				<path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.15 1.59 5.95L0 24l6.33-1.66a11.86 11.86 0 0 0 5.73 1.46h.01c6.55 0 11.89-5.34 11.89-11.9 0-3.18-1.24-6.17-3.44-8.42zM12.07 21.8h-.01a9.86 9.86 0 0 1-5.03-1.38l-.36-.21-3.76.98 1-3.66-.23-.37a9.88 9.88 0 0 1-1.52-5.26c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.13 1.03 7 2.9a9.83 9.83 0 0 1 2.89 7c0 5.45-4.44 9.89-9.88 9.89zm5.43-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2.01-1.42.25-.7.25-1.29.17-1.42-.07-.12-.27-.2-.57-.35z"></path>
+			</svg>
+			<span>Inquire on WhatsApp</span>
+		</a>
+	</div>
+	<?php
+	return (string) ob_get_clean();
+}
+
+/**
+ * Appends "Inquire on WhatsApp" directly below the Add to Cart block on single product pages.
+ *
+ * Works with WooCommerce's blockified single-product.html template (and avoids duplicating
+ * on Related Products loops).
+ *
+ * @param string        $block_content Rendered block HTML.
+ * @param array         $block         Parsed block array.
+ * @param WP_Block|null $instance      Block instance.
+ * @return string
+ */
+function the_heritage_bling_append_whatsapp_to_add_to_cart_block( $block_content, $block, $instance = null ) {
+	if ( is_admin() || ! function_exists( 'is_product' ) || ! is_product() ) {
+		return $block_content;
+	}
+
+	static $rendered_for_main_product = false;
+	if ( $rendered_for_main_product ) {
+		return $block_content;
+	}
+
+	$main_product_id = get_queried_object_id();
+	$block_post_id   = ( $instance instanceof WP_Block && isset( $instance->context['postId'] ) )
+		? (int) $instance->context['postId']
+		: $main_product_id;
+
+	if ( ! $main_product_id || $block_post_id !== $main_product_id ) {
+		return $block_content;
+	}
+
+	$product = wc_get_product( $main_product_id );
+	if ( ! $product instanceof WC_Product ) {
+		return $block_content;
+	}
+
+	$rendered_for_main_product = true;
+	return $block_content . the_heritage_bling_get_product_whatsapp_button_html( $product );
+}
+add_filter( 'render_block_woocommerce/add-to-cart-form', 'the_heritage_bling_append_whatsapp_to_add_to_cart_block', 10, 3 );
+add_filter( 'render_block_woocommerce/add-to-cart-with-options', 'the_heritage_bling_append_whatsapp_to_add_to_cart_block', 10, 3 );

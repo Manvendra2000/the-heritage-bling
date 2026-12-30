@@ -55,6 +55,16 @@ function the_heritage_bling_enqueue_styles() {
 		$css_version
 	);
 
+	$search_js_path    = get_stylesheet_directory() . '/assets/js/header-search.js';
+	$search_js_version = file_exists( $search_js_path ) ? (string) filemtime( $search_js_path ) : $version;
+	wp_enqueue_script(
+		'the-heritage-bling-header-search',
+		get_stylesheet_directory_uri() . '/assets/js/header-search.js',
+		array(),
+		$search_js_version,
+		true
+	);
+
 	$is_catalog_view = (
 		( function_exists( 'is_shop' ) && is_shop() ) ||
 		( function_exists( 'is_product_taxonomy' ) && is_product_taxonomy() ) ||
