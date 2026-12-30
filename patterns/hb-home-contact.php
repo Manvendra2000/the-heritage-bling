@@ -50,10 +50,10 @@ $hb_gstin         = isset( $hb_data['gstin'] ) ? $hb_data['gstin'] : '08DHMPR487
 						<?php echo esc_html( $hb_email ); ?>
 					</a>
 				</li>
-				<li>
+				<!-- <li>
 					<strong>Support Timing</strong>
 					<span><?php echo esc_html( $hb_hours ); ?></span>
-				</li>
+				</li> -->
 				<li>
 					<strong>GSTIN</strong>
 					<span><?php echo esc_html( $hb_gstin ); ?></span>

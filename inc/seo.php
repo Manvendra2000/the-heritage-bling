@@ -305,5 +305,52 @@ function the_heritage_bling_output_seo_head() {
 		);
 		echo '<script type="application/ld+json">' . wp_json_encode( $schema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE ) . '</script>' . "\n";
 	}
+
+	// JewelryStore / Organization schema on the homepage.
+	if ( ( is_front_page() || is_home() ) && function_exists( 'the_heritage_bling_site_data' ) ) {
+		$site_data = the_heritage_bling_site_data();
+		$org       = array(
+			'@context'                  => 'https://schema.org',
+			'@type'                     => 'JewelryStore',
+			'name'                      => 'The Heritage Bling',
+			'url'                       => home_url( '/' ),
+			'email'                     => $site_data['email'],
+			'telephone'                 => '+91-' . $site_data['whatsapp_display'],
+			'image'                     => get_stylesheet_directory_uri() . '/assets/images/jewelry/hero-jewelry.jpg',
+			'sameAs'                    => array_values(
+				array_filter(
+					array(
+						$site_data['instagram_url'],
+						$site_data['google_maps_url'],
+					)
+				)
+			),
+			'address'                   => array(
+				array(
+					'@type'           => 'PostalAddress',
+					'streetAddress'   => 'HN-1, Balakund, Rangbari, Main Road',
+					'addressLocality' => 'Kota',
+					'addressRegion'   => 'Rajasthan',
+					'postalCode'      => '324009',
+					'addressCountry'  => 'IN',
+				),
+				array(
+					'@type'           => 'PostalAddress',
+					'streetAddress'   => '106, Kanak Vrinda Heights, Mansarovar',
+					'addressLocality' => 'Jaipur',
+					'addressRegion'   => 'Rajasthan',
+					'postalCode'      => '302020',
+					'addressCountry'  => 'IN',
+				),
+			),
+			'openingHoursSpecification' => array(
+				'@type'     => 'OpeningHoursSpecification',
+				'dayOfWeek' => array( 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday' ),
+				'opens'     => '11:00',
+				'closes'    => '20:00',
+			),
+		);
+		echo '<script type="application/ld+json">' . wp_json_encode( $org, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE ) . '</script>' . "\n";
+	}
 }
 add_action( 'wp_head', 'the_heritage_bling_output_seo_head', 5 );
